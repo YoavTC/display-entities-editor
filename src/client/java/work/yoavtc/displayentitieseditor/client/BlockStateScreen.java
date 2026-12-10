@@ -221,8 +221,8 @@ public class BlockStateScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-		super.extractRenderState(g, mouseX, mouseY, partialTick);
+	public void extractRenderState(GuiGraphicsExtractor g) {
+		super.extractRenderState(g);
 		int w = Math.min(340, width - 20);
 		int x = (width - w) / 2;
 		g.text(font, title, (width - font.width(title)) / 2, 12, 0xFFFFFFFF, true);

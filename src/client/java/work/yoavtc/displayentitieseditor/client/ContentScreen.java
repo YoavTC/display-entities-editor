@@ -85,8 +85,8 @@ public class ContentScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-		super.extractRenderState(g, mouseX, mouseY, partialTick);
+	public void extractRenderState(GuiGraphicsExtractor g) {
+		super.extractRenderState(g);
 		g.text(font, title, (width - font.width(title)) / 2, height / 2 - 36, 0xFFFFFFFF, true);
 	}
 
