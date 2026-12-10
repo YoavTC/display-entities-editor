@@ -1,6 +1,5 @@
 package work.yoavtc.displayentitieseditor.client;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -11,7 +10,7 @@ public final class GizmoHud {
 	private GizmoHud() {
 	}
 
-	public static void render(GuiGraphicsExtractor g, DeltaTracker delta) {
+	public static void render(GuiGraphicsExtractor g) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null) {
 			return;

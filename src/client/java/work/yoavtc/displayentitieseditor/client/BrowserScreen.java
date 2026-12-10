@@ -145,11 +145,11 @@ public class BrowserScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-		super.extractRenderState(g, mouseX, mouseY, partialTick);
+	public void extractRenderState(GuiGraphicsExtractor g) {
+		super.extractRenderState(g);
 		g.text(font, title, (width - font.width(title)) / 2, 10, 0xFFFFFFFF, true);
 		g.fill(gridX - 2, gridY - 2, gridX + COLUMNS * CELL + 2, gridY + visibleRows * CELL + 2, 0xB0000000);
-		int hovered = entryAt(mouseX, mouseY);
+		int hovered = entryAt(g.mouseX(), g.mouseY());
 		for (int row = 0; row < visibleRows; row++) {
 			for (int col = 0; col < COLUMNS; col++) {
 				int index = (row + scrollRows) * COLUMNS + col;
@@ -169,7 +169,7 @@ public class BrowserScreen extends Screen {
 		}
 		if (hovered >= 0) {
 			Entry e = shown.get(hovered);
-			g.setComponentTooltipForNextFrame(font, List.of(e.stack.getHoverName(), Component.literal(e.id)), mouseX, mouseY);
+			g.setComponentTooltipForNextFrame(font, List.of(e.stack.getHoverName(), Component.literal(e.id)), g.mouseX(), g.mouseY());
 		}
 	}
 

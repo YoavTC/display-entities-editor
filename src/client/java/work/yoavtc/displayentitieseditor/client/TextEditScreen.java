@@ -200,8 +200,8 @@ public class TextEditScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-		super.extractRenderState(g, mouseX, mouseY, partialTick);
+	public void extractRenderState(GuiGraphicsExtractor g) {
+		super.extractRenderState(g);
 		int w = Math.min(320, width - 20);
 		int x = (width - w) / 2;
 		g.text(font, title, x, top, 0xFFFFFFFF, true);
